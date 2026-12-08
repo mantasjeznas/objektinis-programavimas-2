@@ -1,6 +1,6 @@
 /**
  * @file Studentas.h
- * @brief Isvestines klases studentas ir pagalbiniu funkciju aprasymas.
+ * @brief Išvestinės klasės studentas ir pagalbinių funkcijų aprašymas.
  */
 
 #ifndef STUDENTAS_H
@@ -20,44 +20,44 @@
 #include "Pagalbiniai.h"
 
 /**
- * @brief Isvestine klase studento duomenims ir pazymiams saugoti.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Išvestinė klasė studento duomenims ir pažymiams saugoti.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  */
 template <class Pazymiai>
 class studentas : public Zmogus {
 private:
     /**
-     * @brief Semestro pazymiai.
+     * @brief Semestro pažymiai.
      */
     Pazymiai paz_;
     /**
-     * @brief Egzamino pazymys.
+     * @brief Egzamino pažymys.
      */
     int egz_;
     /**
-     * @brief Esamu studentas objektu skaicius.
+     * @brief Esamų studentas objektų skaičius.
      */
     inline static int kiekis_ = 0;
 
 public:
     /**
-     * @brief Numatytasis konstruktorius, pazymiai tusti, egzaminas 0.
+     * @brief Numatytasis konstruktorius, pažymiai tušti, egzaminas 0.
      */
     studentas() : Zmogus(), paz_(), egz_(0) { kiekis_++; }
 
     /**
-     * @brief Konstruktorius su vardu, pavarde, pazymiais ir egzaminu.
+     * @brief Konstruktorius su vardu, pavarde, pažymiais ir egzaminu.
      * @param v Vardas.
-     * @param p Pavarde.
-     * @param pz Semestro pazymiai.
-     * @param e Egzamino pazymys.
+     * @param p Pavardė.
+     * @param pz Semestro pažymiai.
+     * @param e Egzamino pažymys.
      */
     studentas(const std::string &v, const std::string &p, const Pazymiai &pz, int e)
         : Zmogus(v, p), paz_(pz), egz_(e) { kiekis_++; }
 
     /**
-     * @brief Konstruktorius, nuskaitantis duomenis is srauto.
-     * @param is Srautas, is kurio skaitoma.
+     * @brief Konstruktorius, nuskaitantis duomenis iš srauto.
+     * @param is Srautas, iš kurio skaitoma.
      */
     studentas(std::istream &is) : Zmogus(), paz_(), egz_(0) {
         nuskaityti(is);
@@ -72,8 +72,8 @@ public:
         : Zmogus(kitas), paz_(kitas.paz_), egz_(kitas.egz_) { kiekis_++; }
 
     /**
-     * @brief Perkelimo konstruktorius.
-     * @param kitas Objektas, is kurio perkeliami duomenys.
+     * @brief Perkėlimo konstruktorius.
+     * @param kitas Objektas, iš kurio perkeliami duomenys.
      */
     studentas(studentas &&kitas) noexcept
         : Zmogus(std::move(kitas)), paz_(std::move(kitas.paz_)), egz_(kitas.egz_) {
@@ -84,7 +84,7 @@ public:
     /**
      * @brief Kopijavimo priskyrimo operatorius.
      * @param kitas Kopijuojamas objektas.
-     * @return Nuoroda i si objekta.
+     * @return Nuoroda į šį objektą.
      */
     studentas &operator=(const studentas &kitas){
         if (this != &kitas){
@@ -96,9 +96,9 @@ public:
     }
 
     /**
-     * @brief Perkelimo priskyrimo operatorius.
-     * @param kitas Objektas, is kurio perkeliami duomenys.
-     * @return Nuoroda i si objekta.
+     * @brief Perkėlimo priskyrimo operatorius.
+     * @param kitas Objektas, iš kurio perkeliami duomenys.
+     * @return Nuoroda į šį objektą.
      */
     studentas &operator=(studentas &&kitas) noexcept{
         if (this != &kitas){
@@ -111,7 +111,7 @@ public:
     }
 
     /**
-     * @brief Destruktorius, mazina objektu skaitikli.
+     * @brief Destruktorius, mažina objektų skaitiklį.
      */
     ~studentas(){
         vardas_.clear();
@@ -122,31 +122,31 @@ public:
     }
 
     /**
-     * @brief Grazina esamu studentas objektu skaiciu.
-     * @return Objektu skaicius.
+     * @brief Grąžina esamų studentas objektų skaičių.
+     * @return Objektų skaičius.
      */
     static int objektu_kiekis() { return kiekis_; }
 
     /**
-     * @brief Grazina semestro pazymius.
-     * @return Pazymiu konteinerio nuoroda.
+     * @brief Grąžina semestro pažymius.
+     * @return Pažymių konteinerio nuoroda.
      */
     const Pazymiai &pazymiai() const { return paz_; }
     /**
-     * @brief Grazina egzamino pazymi.
-     * @return Egzamino pazymys.
+     * @brief Grąžina egzamino pažymį.
+     * @return Egzamino pažymys.
      */
     int egz() const { return egz_; }
 
     /**
-     * @brief Patikrina, ar studentas neturi duomenu.
-     * @return true, jei vardas, pavarde ir pazymiai tusti, o egzaminas 0.
+     * @brief Patikrina, ar studentas neturi duomenų.
+     * @return true, jei vardas, pavardė ir pažymiai tušti, o egzaminas 0.
      */
     bool tuscias() const { return vardas_.empty() && pavarde_.empty() && paz_.empty() && egz_ == 0; }
 
     /**
-     * @brief Apskaiciuoja semestro pazymiu vidurki.
-     * @return Vidurkis arba 0, jei pazymiu nera.
+     * @brief Apskaičiuoja semestro pažymių vidurkį.
+     * @return Vidurkis arba 0, jei pažymių nėra.
      */
     double vidurkis() const{
         if (paz_.empty()) return 0;
@@ -158,8 +158,8 @@ public:
     }
 
     /**
-     * @brief Apskaiciuoja semestro pazymiu mediana.
-     * @return Mediana arba 0, jei pazymiu nera.
+     * @brief Apskaičiuoja semestro pažymių medianą.
+     * @return Mediana arba 0, jei pažymių nėra.
      */
     double mediana() const{
         if (paz_.empty()) return 0;
@@ -171,8 +171,8 @@ public:
     }
 
     /**
-     * @brief Apskaiciuoja galutini bala (0.4 * pazymiai + 0.6 * egzaminas).
-     * @param ar_mediana true - skaiciuoti pagal mediana, false - pagal vidurki.
+     * @brief Apskaičiuoja galutinį balą (0.4 * pažymiai + 0.6 * egzaminas).
+     * @param ar_mediana true - skaičiuoti pagal medianą, false - pagal vidurkį.
      * @return Galutinis balas.
      */
     double galutinis(bool ar_mediana) const{
@@ -181,9 +181,9 @@ public:
     }
 
     /**
-     * @brief Nuskaito vieno studento eilute is srauto.
-     * @param is Srautas, is kurio skaitoma.
-     * @return true, jei eilute nuskaityta sekmingai.
+     * @brief Nuskaito vieno studento eilutę iš srauto.
+     * @param is Srautas, iš kurio skaitoma.
+     * @return true, jei eilutė nuskaityta sėkmingai.
      */
     bool nuskaityti(std::istream &is){
         vardas_ = "";
@@ -222,7 +222,7 @@ public:
     }
 
     /**
-     * @brief Iveda studento duomenis is klaviaturos.
+     * @brief Įveda studento duomenis iš klaviatūros.
      */
     void ivesti(){
         paz_.clear();
@@ -309,8 +309,8 @@ public:
     }
 
     /**
-     * @brief Isveda studenta lenteleje su galutiniu balu.
-     * @param out Srautas, i kuri rasoma.
+     * @brief Išveda studentą lentelėje su galutiniu balu.
+     * @param out Srautas, į kurį rašoma.
      * @param balo_tipas 1 - vidurkis, 2 - mediana, kitas - abu.
      * @param pavardes_ilgis Stulpelio plotis pavardei.
      * @param vardo_ilgis Stulpelio plotis vardui.
@@ -326,8 +326,8 @@ public:
     }
 
     /**
-     * @brief Isveda pavarde, varda, pazymius ir egzamina i srauta.
-     * @param out Srautas, i kuri rasoma.
+     * @brief Išveda pavardę, vardą, pažymius ir egzaminą į srautą.
+     * @param out Srautas, į kurį rašoma.
      */
     void spausdinti(std::ostream &out) const override{
         out << pavarde_ << ' ' << vardas_;
@@ -339,11 +339,11 @@ public:
 };
 
 /**
- * @brief Isveda studenta i srauta.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
- * @param out Srautas, i kuri rasoma.
- * @param s Isvedamas studentas.
- * @return Nuoroda i srauta out.
+ * @brief Išveda studentą į srautą.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
+ * @param out Srautas, į kurį rašoma.
+ * @param s Išvedamas studentas.
+ * @return Nuoroda į srautą out.
  */
 template <class Pazymiai>
 std::ostream &operator<<(std::ostream &out, const studentas<Pazymiai> &s){
@@ -352,11 +352,11 @@ std::ostream &operator<<(std::ostream &out, const studentas<Pazymiai> &s){
 }
 
 /**
- * @brief Nuskaito studenta is srauto (is cin - ivesti(), kitu atveju - nuskaityti()).
- * @tparam Pazymiai Pazymiu konteinerio tipas.
- * @param is Srautas, is kurio skaitoma.
- * @param s Objektas, i kuri irasomi duomenys.
- * @return Nuoroda i srauta is.
+ * @brief Nuskaito studentą iš srauto (iš cin - ivesti(), kitu atveju - nuskaityti()).
+ * @tparam Pazymiai Pažymių konteinerio tipas.
+ * @param is Srautas, iš kurio skaitoma.
+ * @param s Objektas, į kurį įrašomi duomenys.
+ * @return Nuoroda į srautą is.
  */
 template <class Pazymiai>
 std::istream &operator>>(std::istream &is, studentas<Pazymiai> &s){
@@ -369,10 +369,10 @@ std::istream &operator>>(std::istream &is, studentas<Pazymiai> &s){
 }
 
 /**
- * @brief Isveda studenta i srauta per isvesti().
- * @tparam Pazymiai Pazymiu konteinerio tipas.
- * @param out Srautas, i kuri rasoma.
- * @param A Isvedamas studentas.
+ * @brief Išveda studentą į srautą per isvesti().
+ * @tparam Pazymiai Pažymių konteinerio tipas.
+ * @param out Srautas, į kurį rašoma.
+ * @param A Išvedamas studentas.
  * @param balo_tipas 1 - vidurkis, 2 - mediana, kitas - abu.
  * @param pavardes_ilgis Stulpelio plotis pavardei.
  * @param vardo_ilgis Stulpelio plotis vardui.
@@ -383,11 +383,11 @@ void isvesti_studenta(std::ostream &out, const studentas<Pazymiai> &A, int balo_
 }
 
 /**
- * @brief Lygina studentus pagal pavarde, tada pagal varda.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Lygina studentus pagal pavardę, tada pagal vardą.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  * @param a Pirmas studentas.
  * @param b Antras studentas.
- * @return true, jei a eina pries b.
+ * @return true, jei a eina prieš b.
  */
 template <class Pazymiai>
 bool pagal_pavarde(const studentas<Pazymiai> &a, const studentas<Pazymiai> &b){
@@ -396,11 +396,11 @@ bool pagal_pavarde(const studentas<Pazymiai> &a, const studentas<Pazymiai> &b){
 }
 
 /**
- * @brief Lygina studentus pagal varda, tada pagal pavarde.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Lygina studentus pagal vardą, tada pagal pavardę.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  * @param a Pirmas studentas.
  * @param b Antras studentas.
- * @return true, jei a eina pries b.
+ * @return true, jei a eina prieš b.
  */
 template <class Pazymiai>
 bool pagal_varda(const studentas<Pazymiai> &a, const studentas<Pazymiai> &b){
@@ -409,11 +409,11 @@ bool pagal_varda(const studentas<Pazymiai> &a, const studentas<Pazymiai> &b){
 }
 
 /**
- * @brief Lygina studentus mazejancia galutinio balo (vidurkis) tvarka.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Lygina studentus mažėjančia galutinio balo (vidurkis) tvarka.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  * @param a Pirmas studentas.
  * @param b Antras studentas.
- * @return true, jei a eina pries b.
+ * @return true, jei a eina prieš b.
  */
 template <class Pazymiai>
 bool pagal_vidurki_mazejant(const studentas<Pazymiai> &a, const studentas<Pazymiai> &b){
@@ -422,11 +422,11 @@ bool pagal_vidurki_mazejant(const studentas<Pazymiai> &a, const studentas<Pazymi
 }
 
 /**
- * @brief Lygina studentus didejancia galutinio balo (vidurkis) tvarka.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Lygina studentus didėjančia galutinio balo (vidurkis) tvarka.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  * @param a Pirmas studentas.
  * @param b Antras studentas.
- * @return true, jei a eina pries b.
+ * @return true, jei a eina prieš b.
  */
 template <class Pazymiai>
 bool pagal_vidurki_didejant(const studentas<Pazymiai> &a, const studentas<Pazymiai> &b){
@@ -435,11 +435,11 @@ bool pagal_vidurki_didejant(const studentas<Pazymiai> &a, const studentas<Pazymi
 }
 
 /**
- * @brief Lygina studentus mazejancia galutinio balo (mediana) tvarka.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Lygina studentus mažėjančia galutinio balo (mediana) tvarka.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  * @param a Pirmas studentas.
  * @param b Antras studentas.
- * @return true, jei a eina pries b.
+ * @return true, jei a eina prieš b.
  */
 template <class Pazymiai>
 bool pagal_mediana_mazejant(const studentas<Pazymiai> &a, const studentas<Pazymiai> &b){
@@ -448,11 +448,11 @@ bool pagal_mediana_mazejant(const studentas<Pazymiai> &a, const studentas<Pazymi
 }
 
 /**
- * @brief Lygina studentus didejancia galutinio balo (mediana) tvarka.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Lygina studentus didėjančia galutinio balo (mediana) tvarka.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  * @param a Pirmas studentas.
  * @param b Antras studentas.
- * @return true, jei a eina pries b.
+ * @return true, jei a eina prieš b.
  */
 template <class Pazymiai>
 bool pagal_mediana_didejant(const studentas<Pazymiai> &a, const studentas<Pazymiai> &b){
@@ -461,8 +461,8 @@ bool pagal_mediana_didejant(const studentas<Pazymiai> &a, const studentas<Pazymi
 }
 
 /**
- * @brief Patikrina, ar studento galutinis balas pagal vidurki yra bent 5.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Patikrina, ar studento galutinis balas pagal vidurkį yra bent 5.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  * @param A Tikrinamas studentas.
  * @return true, jei galutinis >= 5.
  */
@@ -472,8 +472,8 @@ bool kietiakas_vid(const studentas<Pazymiai> &A){
 }
 
 /**
- * @brief Patikrina, ar studento galutinis balas pagal mediana yra bent 5.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Patikrina, ar studento galutinis balas pagal medianą yra bent 5.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  * @param A Tikrinamas studentas.
  * @return true, jei galutinis >= 5.
  */
@@ -483,12 +483,12 @@ bool kietiakas_med(const studentas<Pazymiai> &A){
 }
 
 /**
- * @brief Skirsto studentus kopijuojant i du naujus konteinerius.
- * @tparam Konteineris Studentu konteinerio tipas.
- * @param grupe Pradine studentu grupe.
- * @param vargsiukai Studentai, kuriu galutinis < 5.
- * @param kietiakai Studentai, kuriu galutinis >= 5.
- * @param ar_mediana true - skirstyti pagal mediana, false - pagal vidurki.
+ * @brief Skirsto studentus kopijuojant į du naujus konteinerius.
+ * @tparam Konteineris Studentų konteinerio tipas.
+ * @param grupe Pradinė studentų grupė.
+ * @param vargsiukai Studentai, kurių galutinis < 5.
+ * @param kietiakai Studentai, kurių galutinis >= 5.
+ * @param ar_mediana true - skirstyti pagal medianą, false - pagal vidurkį.
  */
 template <class Konteineris>
 void strategija1(const Konteineris &grupe, Konteineris &vargsiukai, Konteineris &kietiakai, bool ar_mediana){
@@ -501,11 +501,11 @@ void strategija1(const Konteineris &grupe, Konteineris &vargsiukai, Konteineris 
 }
 
 /**
- * @brief Skirsto studentus perkeliant vargsiukus ir istrinant juos is grupes.
- * @tparam Konteineris Studentu konteinerio tipas.
- * @param grupe Pradine grupe, is kurios salinami vargsiukai.
- * @param vargsiukai Studentai, kuriu galutinis < 5.
- * @param ar_mediana true - skirstyti pagal mediana, false - pagal vidurki.
+ * @brief Skirsto studentus perkeliant vargšiukus ir ištrinant juos iš grupės.
+ * @tparam Konteineris Studentų konteinerio tipas.
+ * @param grupe Pradinė grupė, iš kurios šalinami vargšiukai.
+ * @param vargsiukai Studentai, kurių galutinis < 5.
+ * @param ar_mediana true - skirstyti pagal medianą, false - pagal vidurkį.
  */
 template <class Konteineris>
 void strategija2(Konteineris &grupe, Konteineris &vargsiukai, bool ar_mediana){
@@ -522,11 +522,11 @@ void strategija2(Konteineris &grupe, Konteineris &vargsiukai, bool ar_mediana){
 }
 
 /**
- * @brief Vektoriaus skirstymas: rikiuoja ir vargsiukus nuima nuo galo.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
- * @param grupe Pradine grupe, joje lieka kietiakai.
- * @param vargsiukai Studentai, kuriu galutinis < 5.
- * @param ar_mediana true - skirstyti pagal mediana, false - pagal vidurki.
+ * @brief Vektoriaus skirstymas: rikiuoja ir vargšiukus nuima nuo galo.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
+ * @param grupe Pradinė grupė, joje lieka kietiakai.
+ * @param vargsiukai Studentai, kurių galutinis < 5.
+ * @param ar_mediana true - skirstyti pagal medianą, false - pagal vidurkį.
  */
 template <class Pazymiai>
 void strategija2(std::vector<studentas<Pazymiai>> &grupe, std::vector<studentas<Pazymiai>> &vargsiukai, bool ar_mediana){
@@ -540,11 +540,11 @@ void strategija2(std::vector<studentas<Pazymiai>> &grupe, std::vector<studentas<
 }
 
 /**
- * @brief Vektoriaus skirstymas su partition(): vargsiukai perkeliami is karto.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
- * @param grupe Pradine grupe, joje lieka kietiakai.
- * @param vargsiukai Studentai, kuriu galutinis < 5.
- * @param ar_mediana true - skirstyti pagal mediana, false - pagal vidurki.
+ * @brief Vektoriaus skirstymas su partition(): vargšiukai perkeliami iš karto.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
+ * @param grupe Pradinė grupė, joje lieka kietiakai.
+ * @param vargsiukai Studentai, kurių galutinis < 5.
+ * @param ar_mediana true - skirstyti pagal medianą, false - pagal vidurkį.
  */
 template <class Pazymiai>
 void strategija3(std::vector<studentas<Pazymiai>> &grupe, std::vector<studentas<Pazymiai>> &vargsiukai, bool ar_mediana){
@@ -557,11 +557,11 @@ void strategija3(std::vector<studentas<Pazymiai>> &grupe, std::vector<studentas<
 }
 
 /**
- * @brief List skirstymas su splice(): vargsiukai perkeliami is karto.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
- * @param grupe Pradine grupe, joje lieka kietiakai.
- * @param vargsiukai Studentai, kuriu galutinis < 5.
- * @param ar_mediana true - skirstyti pagal mediana, false - pagal vidurki.
+ * @brief List skirstymas su splice(): vargšiukai perkeliami iš karto.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
+ * @param grupe Pradinė grupė, joje lieka kietiakai.
+ * @param vargsiukai Studentai, kurių galutinis < 5.
+ * @param ar_mediana true - skirstyti pagal medianą, false - pagal vidurkį.
  */
 template <class Pazymiai>
 void strategija3(std::list<studentas<Pazymiai>> &grupe, std::list<studentas<Pazymiai>> &vargsiukai, bool ar_mediana){
@@ -576,10 +576,10 @@ void strategija3(std::list<studentas<Pazymiai>> &grupe, std::list<studentas<Pazy
 }
 
 /**
- * @brief Grazina vargsiukus atgal i pradine grupe.
- * @tparam Konteineris Studentu konteinerio tipas.
- * @param grupe Pradine grupe.
- * @param vargsiukai Grazinami studentai.
+ * @brief Grąžina vargšiukus atgal į pradinę grupę.
+ * @tparam Konteineris Studentų konteinerio tipas.
+ * @param grupe Pradinė grupė.
+ * @param vargsiukai Grąžinami studentai.
  */
 template <class Konteineris>
 void grazinti_vargsiukus(Konteineris &grupe, Konteineris &vargsiukai){

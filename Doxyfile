@@ -1,4 +1,4 @@
-PROJECT_NAME = "Studentu pazymiu skaiciuokle"
+PROJECT_NAME = "Studentų pažymių skaičiuoklė"
 OUTPUT_DIRECTORY = doxygen
 INPUT = .
 FILE_PATTERNS = *.h *.cpp

@@ -19,9 +19,9 @@ using std::cout;
 using std::cin;
 
 /**
- * @brief Paleidzia pagrindini meniu pasirinktam konteineriui.
- * @tparam Konteineris Studentu konteinerio tipas.
- * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @brief Paleidžia pagrindinį meniu pasirinktam konteineriui.
+ * @tparam Konteineris Studentų konteinerio tipas.
+ * @tparam Pazymiai Pažymių konteinerio tipas.
  */
 template <class Konteineris, class Pazymiai>
 void programa(){

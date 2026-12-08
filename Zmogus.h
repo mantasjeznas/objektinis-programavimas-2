@@ -1,6 +1,6 @@
 /**
  * @file Zmogus.h
- * @brief Abstrakcios bazines klases Zmogus aprasymas.
+ * @brief Abstrakčios bazinės klasės Zmogus aprašymas.
  */
 
 #ifndef ZMOGUS_H
@@ -11,30 +11,30 @@
 #include <utility>
 
 /**
- * @brief Abstrakti bazine klase zmogui aprasyti.
+ * @brief Abstrakti bazinė klasė žmogui aprašyti.
  */
 class Zmogus {
 protected:
     /**
      * @var vardas_
-     * @brief Zmogaus vardas.
+     * @brief Žmogaus vardas.
      */
     /**
      * @var pavarde_
-     * @brief Zmogaus pavarde.
+     * @brief Žmogaus pavardė.
      */
     std::string vardas_, pavarde_;
 
 public:
     /**
-     * @brief Numatytasis konstruktorius, vardas ir pavarde paliekami tusti.
+     * @brief Numatytasis konstruktorius, vardas ir pavardė paliekami tušti.
      */
     Zmogus() : vardas_(""), pavarde_("") {}
 
     /**
      * @brief Konstruktorius su vardu ir pavarde.
      * @param v Vardas.
-     * @param p Pavarde.
+     * @param p Pavardė.
      */
     Zmogus(const std::string &v, const std::string &p)
         : vardas_(v), pavarde_(p) {}
@@ -47,8 +47,8 @@ public:
         : vardas_(kitas.vardas_), pavarde_(kitas.pavarde_) {}
 
     /**
-     * @brief Perkelimo konstruktorius.
-     * @param kitas Objektas, is kurio perkeliami duomenys.
+     * @brief Perkėlimo konstruktorius.
+     * @param kitas Objektas, iš kurio perkeliami duomenys.
      */
     Zmogus(Zmogus &&kitas) noexcept
         : vardas_(std::move(kitas.vardas_)), pavarde_(std::move(kitas.pavarde_)) {}
@@ -56,7 +56,7 @@ public:
     /**
      * @brief Kopijavimo priskyrimo operatorius.
      * @param kitas Kopijuojamas objektas.
-     * @return Nuoroda i si objekta.
+     * @return Nuoroda į šį objektą.
      */
     Zmogus &operator=(const Zmogus &kitas){
         if (this != &kitas){
@@ -67,9 +67,9 @@ public:
     }
 
     /**
-     * @brief Perkelimo priskyrimo operatorius.
-     * @param kitas Objektas, is kurio perkeliami duomenys.
-     * @return Nuoroda i si objekta.
+     * @brief Perkėlimo priskyrimo operatorius.
+     * @param kitas Objektas, iš kurio perkeliami duomenys.
+     * @return Nuoroda į šį objektą.
      */
     Zmogus &operator=(Zmogus &&kitas) noexcept{
         if (this != &kitas){
@@ -85,19 +85,19 @@ public:
     virtual ~Zmogus(){}
 
     /**
-     * @brief Grazina varda.
-     * @return Nuoroda i varda.
+     * @brief Grąžina vardą.
+     * @return Nuoroda į vardą.
      */
     const std::string &vardas() const { return vardas_; }
     /**
-     * @brief Grazina pavarde.
-     * @return Nuoroda i pavarde.
+     * @brief Grąžina pavardę.
+     * @return Nuoroda į pavardę.
      */
     const std::string &pavarde() const { return pavarde_; }
 
     /**
-     * @brief Isveda objekto duomenis i srauta.
-     * @param out Srautas, i kuri rasoma.
+     * @brief Išveda objekto duomenis į srautą.
+     * @param out Srautas, į kurį rašoma.
      */
     virtual void spausdinti(std::ostream &out) const = 0;
 };
