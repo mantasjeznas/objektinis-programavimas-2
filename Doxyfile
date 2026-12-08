@@ -1,0 +1,6 @@
+PROJECT_NAME = "Studentu pazymiu skaiciuokle"
+OUTPUT_DIRECTORY = doxygen
+INPUT = .
+FILE_PATTERNS = *.h *.cpp
+RECURSIVE = NO
+GENERATE_LATEX = NO
