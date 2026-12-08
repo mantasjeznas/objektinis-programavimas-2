@@ -1,3 +1,8 @@
+/**
+ * @file Failai.h
+ * @brief Failu skaitymo, rasymo, generavimo ir greicio analizes funkcijos.
+ */
+
 #ifndef FAILAI_H
 #define FAILAI_H
 
@@ -14,7 +19,13 @@
 #include "Studentas.h"
 #include "Pagalbiniai.h"
 
+/**
+ * @brief Testiniu failu studentu skaiciai (1000-10000000).
+ */
 const int failu_kiekiai[5] = {1000, 10000, 100000, 1000000, 10000000};
+/**
+ * @brief Testiniu failu vardai (stud1000.txt-stud10000000.txt).
+ */
 const char *const failu_vardai[5] = {
     "stud1000.txt",
     "stud10000.txt",
@@ -23,7 +34,19 @@ const char *const failu_vardai[5] = {
     "stud10000000.txt"
 };
 
+/**
+ * @brief Sugeneruoja atsitiktiniu studentu faila.
+ * @param stud_sk Studentu skaicius.
+ * @param failo_pav Kuriamo failo vardas.
+ */
 void failo_generavimas(int stud_sk, const std::string &failo_pav);
+/**
+ * @brief Rikiuoja vektoriuje laikomus studentus.
+ * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @param grupe Rikiuojama studentu grupe.
+ * @param balo_tipas 1 - vidurkis, 2 - mediana (naudojama rikiuojant pagal bala).
+ * @param rikiavimas 1 - vardas, 2 - pavarde, 3 - mazejant, 4 - didejant.
+ */
 template <class Pazymiai>
 void rikiuoti_grupe(std::vector<studentas<Pazymiai>> &grupe, int balo_tipas, int rikiavimas){
     if (rikiavimas == 1) std::sort(grupe.begin(), grupe.end(), pagal_varda<Pazymiai>);
@@ -34,6 +57,13 @@ void rikiuoti_grupe(std::vector<studentas<Pazymiai>> &grupe, int balo_tipas, int
     else std::sort(grupe.begin(), grupe.end(), pagal_pavarde<Pazymiai>);
 }
 
+/**
+ * @brief Rikiuoja liste laikomus studentus.
+ * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @param grupe Rikiuojama studentu grupe.
+ * @param balo_tipas 1 - vidurkis, 2 - mediana (naudojama rikiuojant pagal bala).
+ * @param rikiavimas 1 - vardas, 2 - pavarde, 3 - mazejant, 4 - didejant.
+ */
 template <class Pazymiai>
 void rikiuoti_grupe(std::list<studentas<Pazymiai>> &grupe, int balo_tipas, int rikiavimas){
     if (rikiavimas == 1) grupe.sort(pagal_varda<Pazymiai>);
@@ -44,6 +74,15 @@ void rikiuoti_grupe(std::list<studentas<Pazymiai>> &grupe, int balo_tipas, int r
     else grupe.sort(pagal_pavarde<Pazymiai>);
 }
 
+/**
+ * @brief Isveda studentu rezultatu lentele i srauta.
+ * @tparam Konteineris Studentu konteinerio tipas.
+ * @param out Srautas, i kuri rasoma.
+ * @param grupe Studentu grupe.
+ * @param balo_tipas 1 - vidurkis, 2 - mediana, kitas - abu.
+ * @param rikiavimas Rikiavimo budas.
+ * @param ar_rikiuoti Ar pries isvedima rikiuoti grupe (numatytai true).
+ */
 template <class Konteineris>
 void rezultatu_isvedimas(std::ostream &out, Konteineris &grupe, int balo_tipas, int rikiavimas, bool ar_rikiuoti = true){
     if (ar_rikiuoti) rikiuoti_grupe(grupe, balo_tipas, rikiavimas);
@@ -71,6 +110,14 @@ void rezultatu_isvedimas(std::ostream &out, Konteineris &grupe, int balo_tipas, 
     out << buf.str();
 }
 
+/**
+ * @brief Nuskaito studentus is failo i konteineri.
+ * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @tparam Konteineris Studentu konteinerio tipas.
+ * @param failo_pav Skaitymo failo vardas.
+ * @param grupe Konteineris, i kuri irasomi studentai.
+ * @return true, jei faila pavyko atidaryti.
+ */
 template <class Pazymiai, class Konteineris>
 bool nuskaityti_faila(const std::string &failo_pav, Konteineris &grupe){
     std::ifstream failas(failo_pav);
@@ -88,8 +135,20 @@ bool nuskaityti_faila(const std::string &failo_pav, Konteineris &grupe){
     return true;
 }
 
+/**
+ * @brief Papraso vartotojo rikiavimo budu (vardas, pavarde arba balas).
+ * @return 1 - vardas, 2 - pavarde, 3 - mazejant pagal bala, 4 - didejant pagal bala.
+ */
 int rikiavimo_pasirinkimas();
 
+/**
+ * @brief Iraso vargsiukus ir kietiakus i vargsiukai.txt ir kietiakai.txt.
+ * @tparam Konteineris Studentu konteinerio tipas.
+ * @param vargsiukai Studentai, kuriu galutinis < 5.
+ * @param kietiakai Studentai, kuriu galutinis >= 5.
+ * @param balo_tipas 1 - vidurkis, 2 - mediana, kitas - abu.
+ * @param rikiavimas Rikiavimo budas.
+ */
 template <class Konteineris>
 void irasyti_kategorijas(Konteineris &vargsiukai, Konteineris &kietiakai, int balo_tipas, int rikiavimas){
     std::ofstream varg("vargsiukai.txt");
@@ -104,8 +163,20 @@ void irasyti_kategorijas(Konteineris &vargsiukai, Konteineris &kietiakai, int ba
     std::cout << "Irasyta i kietiakai.txt (" << kietiakai.size() << " studentu)\n";
 }
 
+/**
+ * @brief Meniu testiniams studentu failams generuoti.
+ */
 void failu_generavimo_meniu();
 
+/**
+ * @brief Matuoja skaitymo, skirstymo, rikiavimo ir rasymo laikus vienam failui.
+ * @tparam Konteineris Studentu konteinerio tipas.
+ * @tparam Pazymiai Pazymiu konteinerio tipas.
+ * @param failo_pav Testinio failo vardas.
+ * @param strategija Skirstymo strategijos numeris (1-3).
+ * @param laikai Penkiu laiku masyvas: skaitymas, skirstymas, rasymas, rikiavimas, bendras.
+ * @return Vidutinis bendras laikas sekundemis arba 0, jei failo nera.
+ */
 template <class Konteineris, class Pazymiai>
 double greicio_analize(const std::string &failo_pav, int strategija, double laikai[]){
     const int kartai = 3;
@@ -186,6 +257,11 @@ double greicio_analize(const std::string &failo_pav, int strategija, double laik
     return bendras;
 }
 
+/**
+ * @brief Greicio analizes meniu: failo ir strategijos pasirinkimas, rezultatu lentele.
+ * @tparam Konteineris Studentu konteinerio tipas.
+ * @tparam Pazymiai Pazymiu konteinerio tipas.
+ */
 template <class Konteineris, class Pazymiai>
 void greicio_analize_meniu(){
     int esami[5];

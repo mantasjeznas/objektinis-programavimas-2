@@ -1,3 +1,8 @@
+/**
+ * @file Meniu.h
+ * @brief Pagrindinio programos meniu funkcija.
+ */
+
 #ifndef MENIU_H
 #define MENIU_H
 
@@ -13,6 +18,11 @@ using std::string;
 using std::cout;
 using std::cin;
 
+/**
+ * @brief Paleidzia pagrindini meniu pasirinktam konteineriui.
+ * @tparam Konteineris Studentu konteinerio tipas.
+ * @tparam Pazymiai Pazymiu konteinerio tipas.
+ */
 template <class Konteineris, class Pazymiai>
 void programa(){
     Konteineris grupe;
