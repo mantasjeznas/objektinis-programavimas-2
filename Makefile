@@ -14,5 +14,9 @@ flags.tmp: FORCE
 
 FORCE:
 
+test: tests/testai.cpp $(HEADERS)
+	$(CXX) $(CXXFLAGS) tests/testai.cpp -o testai
+	./testai
+
 clean:
-	rm -f *.o programa flags.tmp
+	rm -f *.o programa flags.tmp testai
