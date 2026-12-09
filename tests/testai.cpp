@@ -57,3 +57,21 @@ TEST_CASE("Destruktorius") {
     }
     REQUIRE(studentas<std::vector<int>>::objektu_kiekis() == pradzia);
 }
+
+TEST_CASE("Galutinis balas pagal vidurki") {
+    std::vector<int> paz = {8, 9, 10};
+    studentas<std::vector<int>> s("Jonas", "Jonaitis", paz, 10);
+    REQUIRE(s.galutinis(false) == 9.6);
+}
+
+TEST_CASE("Galutinis balas pagal mediana, nelyginis pazymiu kiekis") {
+    std::vector<int> paz = {2, 10, 6};
+    studentas<std::vector<int>> s("Jonas", "Jonaitis", paz, 10);
+    REQUIRE(s.galutinis(true) == 8.4);
+}
+
+TEST_CASE("Galutinis balas pagal mediana, lyginis pazymiu kiekis") {
+    std::vector<int> paz = {4, 6, 8, 10};
+    studentas<std::vector<int>> s("Jonas", "Jonaitis", paz, 10);
+    REQUIRE(s.galutinis(true) == 8.8);
+}
