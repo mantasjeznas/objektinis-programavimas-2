@@ -1,5 +1,5 @@
 # objektinis-programavimas-2
-![C++](https://img.shields.io/badge/C%2B%2B-17-blue) ![Build](https://img.shields.io/badge/build-Makefile-green) ![Release](https://img.shields.io/badge/release-v1.5-orange)
+![C++](https://img.shields.io/badge/C%2B%2B-17-blue) ![Build](https://img.shields.io/badge/build-Makefile-green) ![Release](https://img.shields.io/badge/release-v2.0-orange)
 
 VU objektinio programavimo projektas. Programa skaičiuoja studentų galutinius balus (pagal vidurkį arba medianą), skirsto juos į **vargšiukus** (galutinis < 5) ir **kietiakus** (galutinis ≥ 5), generuoja didelius testinius failus ir matuoja programos greitį su `std::vector` ir `std::list`.
 
@@ -15,14 +15,16 @@ VU objektinio programavimo projektas. Programa skaičiuoja studentų galutinius 
 - Konteinerio pasirinkimas programos pradžioje: `std::vector` arba `std::list`;
 - Perdengti įvesties (`>>`) ir išvesties (`<<`) operatoriai;
 - Abstrakti bazinė klasė `Zmogus` ir išvestinė klasė `studentas`;
-- Rule of three, abstrakčios klasės ir polimorfizmo demonstracija (7 meniu punktas).
+- Rule of three, abstrakčios klasės ir polimorfizmo demonstracija (7 meniu punktas);
+- Doxygen dokumentacija (`doxygen/html`);
+- Unit testai su Catch2 (`make test`).
 
 ## Diegimas ir paleidimas
 
 Reikia: C++17 kompiliatoriaus (`g++` arba `clang++`) ir `make`.
 
 ```bash
-git clone -b v1.5 https://github.com/mantasjeznas/objektinis-programavimas-2.git
+git clone -b v2.0 https://github.com/mantasjeznas/objektinis-programavimas-2.git
 cd objektinis-programavimas-2
 make
 ./programa
@@ -76,6 +78,10 @@ Pavarde1    Vardas1        8   9   10  ... 9
 | `Failai.h`, `Failai.cpp` | Failų skaitymas, rašymas, generavimas ir greičio analizė |
 | `Pagalbiniai.h`, `Pagalbiniai.cpp` | Įvesties tikrinimas ir pagalbinės funkcijos |
 | `Makefile` | Kompiliavimo taisyklės |
+| `Doxyfile` | Doxygen nustatymai |
+| `doxygen/html/` | Sugeneruota Doxygen HTML dokumentacija |
+| `tests/catch.hpp` | Catch2 v2.13.10 unit testų biblioteka (vienas antraštinis failas) |
+| `tests/testai.cpp` | Unit testai su Catch2 |
 
 ## Galutinio balo formulė
 
@@ -355,6 +361,48 @@ Kompiliatorius praneš, kad negalima sukurti kintamojo `z`, nes `Zmogus` yra abs
 
 <img src="images/v1.5_kompiliavimo_klaida.png" alt="Kompiliavimo klaida kuriant Zmogus objekta" width="400">
 
+## v2.0: Doxygen dokumentacija ir unit testai
+
+Šioje versijoje pridėta Doxygen dokumentacija ir unit testai su Catch2.
+
+### Doxygen dokumentacija
+
+Klasių ir funkcijų komentarai parašyti Doxygen formatu. Doxygen nustatymai yra faile `Doxyfile`, o sugeneruota HTML dokumentacija yra aplanke `doxygen/html`.
+
+Dokumentaciją galima atsidaryti naršyklėje, atidarius failą `doxygen/html/index.html`. Norint ją sugeneruoti iš naujo, projekto aplanke paleidžiama komanda:
+
+```bash
+doxygen Doxyfile
+```
+
+### Unit testai su Catch2
+
+Testams naudojamas Catch2 v2.13.10, kuris yra vienas antraštinis failas `tests/catch.hpp`. Testai parašyti faile `tests/testai.cpp`. Jie tikrina:
+- konstruktorius;
+- Rule of three: kopijavimo konstruktorių, kopijavimo priskyrimą ir destruktorių;
+- `galutinis` pagal vidurkį ir pagal medianą;
+- įvesties (`>>`) ir išvesties (`<<`) operatorius.
+
+Testus galima paleisti su `make`:
+
+```bash
+make test
+```
+
+Arba sukompiliuoti ir paleisti ranka:
+
+```bash
+g++ -std=c++17 tests/testai.cpp Pagalbiniai.cpp -o testai && ./testai
+```
+
+Jei visi testai praeina, išvedama:
+
+```
+All tests passed (25 assertions in 12 test cases)
+```
+
+`make clean` ištrina ir sukompiliuotą testų programą `testai`.
+
 ## Testavimo sistemos parametrai
 
 - **CPU:** Apple M1 Pro
@@ -362,6 +410,12 @@ Kompiliatorius praneš, kad negalima sukurti kintamojo `z`, nes `Zmogus` yra abs
 - **Disk:** SSD
 
 ## Release'ų istorija
+
+### [v2.0](https://github.com/mantasjeznas/objektinis-programavimas-2/tree/v2.0)
+- Pridėti Doxygen komentarai klasių ir funkcijų failuose, sukurtas `Doxyfile` ir sugeneruota HTML dokumentacija (`doxygen/html`)
+- Pridėti unit testai su Catch2 (`tests/catch.hpp`, `tests/testai.cpp`): konstruktoriams, Rule of three, `galutinis` pagal vidurkį ir medianą, operatoriams `>>` ir `<<`
+- `Makefile` papildytas taikiniu `test` (`make test`)
+- Išsamus `README.md` su v2.0 aprašymu (žr. [v2.0 skyrių](#v20-doxygen-dokumentacija-ir-unit-testai))
 
 ### [v1.5](https://github.com/mantasjeznas/objektinis-programavimas-2/tree/v1.5)
 - Abstrakti bazinė klasė `Zmogus` ir išvestinė klasė `studentas` (`public Zmogus`)
