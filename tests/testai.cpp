@@ -75,3 +75,22 @@ TEST_CASE("Galutinis balas pagal mediana, lyginis pazymiu kiekis") {
     studentas<std::vector<int>> s("Jonas", "Jonaitis", paz, 10);
     REQUIRE(s.galutinis(true) == 8.8);
 }
+
+TEST_CASE("Ivesties operatorius >>") {
+    std::istringstream iss("Jonaitis Jonas 8 9 10 9");
+    studentas<std::vector<int>> s;
+    iss >> s;
+    std::vector<int> paz = {8, 9, 10};
+    REQUIRE(s.vardas() == "Jonas");
+    REQUIRE(s.pavarde() == "Jonaitis");
+    REQUIRE(s.pazymiai() == paz);
+    REQUIRE(s.egz() == 9);
+}
+
+TEST_CASE("Isvesties operatorius <<") {
+    std::vector<int> paz = {8, 9, 10};
+    studentas<std::vector<int>> s("Jonas", "Jonaitis", paz, 9);
+    std::ostringstream oss;
+    oss << s;
+    REQUIRE(oss.str() == "Jonaitis Jonas 8 9 10 9");
+}

@@ -14,8 +14,8 @@ flags.tmp: FORCE
 
 FORCE:
 
-test: tests/testai.cpp $(HEADERS)
-	$(CXX) $(CXXFLAGS) tests/testai.cpp -o testai
+test: tests/testai.cpp Pagalbiniai.cpp $(HEADERS)
+	$(CXX) $(CXXFLAGS) tests/testai.cpp Pagalbiniai.cpp -o testai
 	./testai
 
 clean:
